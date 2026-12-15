@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f4">
+  <title>Local Chat | Prompt Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, .brand { font-family: "Manrope", sans-serif; }
+    .canvas-grid {
+      background-image: linear-gradient(rgba(27, 66, 52, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(27, 66, 52, .035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .arrive { animation: arrive .55s ease-out both; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="canvas-grid min-h-screen bg-[#f6f8f4] text-[#17231f]">
+  <header class="border-b border-[#dfe7df] bg-[#f9fbf8]/90">
+    <div class="mx-auto flex h-[68px] max-w-5xl items-center justify-between px-4 sm:px-7">
+      <a class="brand flex items-center gap-3 text-[15px] font-extrabold" href="/" aria-label="Prompt Studio home">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#176b50] text-white">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V5.5h3.2l7.6 9.2V5.5H19v13h-3.1L8.2 9v9.5H5Z" fill="currentColor"/></svg>
+        </span>
+        Prompt Studio
+      </a>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-[#52645a]">
+          <span class="h-2 w-2 rounded-full bg-[#70a83b]" aria-hidden="true"></span>
+          Local model
+        </div>
+        <span class="h-5 w-px bg-[#dfe7df]" aria-hidden="true"></span>
+        <button id="new-chat" type="button" class="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-xs font-bold text-[#416451] transition hover:bg-[#eaf0e9] focus:outline-none focus:ring-2 focus:ring-[#176b50]" aria-label="Start a new chat">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="hidden sm:inline">New chat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto flex min-h-[calc(100vh-68px)] max-w-4xl flex-col px-4 sm:px-7">
+    <section id="conversation" class="flex-1 overflow-y-auto pb-5" aria-live="polite" aria-relevant="additions text">
+      <div id="welcome" class="arrive mx-auto flex min-h-[min(60vh,560px)] max-w-2xl flex-col justify-center py-10">
+        <div class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-[#dce7dc] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#416451]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#e48956]" aria-hidden="true"></span>
+          Your local AI companion
+        </div>
+        <h1 class="max-w-xl text-4xl font-bold leading-[1.12] sm:text-5xl">A good question can <span class="text-[#176b50]">go somewhere.</span></h1>
+        <p class="mt-4 max-w-lg text-base leading-7 text-[#64736b]">Ask a question, follow a thread, and shape the conversation as you go.</p>
+        <div class="mt-9 grid gap-2 sm:grid-cols-3" aria-label="Try a prompt">
+          <button type="button" data-prompt="Help me understand a difficult idea in simple terms." class="group min-h-20 rounded-xl border border-[#dce5dc] bg-white/75 p-4 text-left text-sm leading-5 text-[#52645a] transition hover:border-[#9db9a4] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#176b50]">
+            <span class="mb-2 block text-[#176b50]" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M10 2.8v2.1m0 10.2v2.1m7.2-7.2h-2.1M4.9 10H2.8m12.3-5.1-1.5 1.5m-7.2 7.2-1.5 1.5m10.2 0-1.5-1.5m-7.2-7.2L4.9 4.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            Explain something clearly
+          </button>
+          <button type="button" data-prompt="Help me plan my week around these priorities: " class="group min-h-20 rounded-xl border border-[#dce5dc] bg-white/75 p-4 text-left text-sm leading-5 text-[#52645a] transition hover:border-[#9db9a4] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#176b50]">
+            <span class="mb-2 block text-[#176b50]" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="3.2" y="4.2" width="13.6" height="12.6" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 2.8v2.8m7-2.8v2.8M3.5 8h13m-9.3 3h2m2.8 0h.1m-4.9 3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            Think through a plan
+          </button>
+          <button type="button" data-prompt="I have a rough idea. Help me turn it into a clear first draft: " class="group min-h-20 rounded-xl border border-[#dce5dc] bg-white/75 p-4 text-left text-sm leading-5 text-[#52645a] transition hover:border-[#9db9a4] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#176b50]">
+            <span class="mb-2 block text-[#176b50]" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="m12.8 3.5 3.7 3.7M4 16l2.8-.6L16 6.2a1.8 1.8 0 0 0-2.5-2.5L4.3 13 4 16Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Get a first draft started
+          </button>
+        </div>
+      </div>
+      <div id="messages" class="mx-auto hidden max-w-2xl space-y-7 py-8"></div>
+    </section>
+
+    <form id="chat-form" class="sticky bottom-0 mx-auto w-full max-w-2xl bg-[#f6f8f4] pb-4 pt-3">
+      <div class="rounded-2xl border border-[#d9e3da] bg-white shadow-[0_10px_36px_rgba(27,66,52,0.08)] transition focus-within:border-[#9db9a4] focus-within:shadow-[0_10px_36px_rgba(27,66,52,0.12)]">
+        <label for="message" class="sr-only">Your message</label>
+        <textarea id="message" name="message" rows="1" maxlength="4000" placeholder="Ask anything..." class="block max-h-40 min-h-14 w-full resize-none border-0 bg-transparent px-4 pb-2 pt-4 text-[15px] leading-6 text-[#17231f] outline-none placeholder:text-[#9aa69e] focus:ring-0 sm:px-5" aria-label="Your message"></textarea>
+        <div class="flex items-center justify-between px-3 pb-3 sm:px-4">
+          <span class="pl-1 text-[11px] text-[#87948c]">Enter to send · Shift + Enter for a new line</span>
+          <button id="send-button" type="submit" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#176b50] text-white transition hover:bg-[#10583f] focus:outline-none focus:ring-2 focus:ring-[#176b50] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-60" aria-label="Send message" title="Send message">
+            <svg id="send-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-4.7-4.7 4.7 4.7-4.7 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg id="loading-icon" class="hidden animate-spin" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2" opacity=".3"/><path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="mt-2 text-center text-[11px] text-[#87948c]">Answers come from your local Ollama model.</p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#chat-form");
+    const input = document.querySelector("#message");
+    const sendButton = document.querySelector("#send-button");
+    const sendIcon = document.querySelector("#send-icon");
+    const loadingIcon = document.querySelector("#loading-icon");
+    const welcome = document.querySelector("#welcome");
+    const messageList = document.querySelector("#messages");
+    const conversation = [];
+    let isWaiting = false;
+
+    function scrollToLatest() {
+      requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }));
+    }
+
+    function addMessage(role, content, options = {}) {
+      const row = document.createElement("div");
+      row.className = role === "user" ? "flex justify-end" : "flex items-start gap-3";
+
+      if (role !== "user") {
+        const avatar = document.createElement("span");
+        avatar.className = "grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#176b50] text-[10px] font-extrabold text-white";
+        avatar.textContent = "P";
+        avatar.setAttribute("aria-hidden", "true");
+        row.append(avatar);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = role === "user"
+        ? "max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-[#176b50] px-4 py-3 text-[14px] leading-6 text-white sm:px-5"
+        : `max-w-[88%] whitespace-pre-wrap break-words pt-1 text-[14px] leading-7 text-[#34483d]${options.error ? " text-[#a33f31]" : ""}`;
+      bubble.textContent = content;
+      row.append(bubble);
+      messageList.append(row);
+      scrollToLatest();
+      return row;
+    }
+
+    async function sendMessage(text) {
+      const content = text.trim();
+      if (!content || isWaiting) return;
+
+      welcome.classList.add("hidden");
+      messageList.classList.remove("hidden");
+      conversation.push({ role: "user", content });
+      if (conversation.length > 40) conversation.splice(0, conversation.length - 40);
+      addMessage("user", content);
+      input.value = "";
+      input.style.height = "56px";
+      isWaiting = true;
+      sendButton.disabled = true;
+      sendIcon.classList.add("hidden");
+      loadingIcon.classList.remove("hidden");
+
+      const typing = addMessage("assistant", "Thinking...");
+      typing.setAttribute("aria-label", "Assistant is thinking");
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: conversation })
+        });
+        const data = await response.json();
+        typing.remove();
+        if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+        const answer = data.result || "I couldn't create a response. Please try another question.";
+        conversation.push({ role: "assistant", content: answer });
+        if (conversation.length > 40) conversation.splice(0, conversation.length - 40);
+        addMessage("assistant", answer);
+      } catch (error) {
+        typing.remove();
+        addMessage("assistant", error.message || "Couldn't connect to the app. Please try again.", { error: true });
+      } finally {
+        isWaiting = false;
+        sendButton.disabled = false;
+        sendIcon.classList.remove("hidden");
+        loadingIcon.classList.add("hidden");
+        input.focus();
+      }
+    }
+
+    input.addEventListener("input", () => {
+      input.style.height = "56px";
+      input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+
+    document.querySelectorAll("[data-prompt]").forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = button.dataset.prompt;
+        input.focus();
+        input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+        if (!input.value.endsWith(": ")) form.requestSubmit();
+      });
+    });
+
+    document.querySelector("#new-chat").addEventListener("click", () => {
+      conversation.length = 0;
+      messageList.replaceChildren();
+      messageList.classList.add("hidden");
+      welcome.classList.remove("hidden");
+      input.value = "";
+      input.style.height = "56px";
+      input.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
